@@ -55,8 +55,12 @@ object TmdbSearch {
             .getString("flutter.tmdbKey", "").orEmpty()
         if (key.isBlank() || query.isBlank()) return emptyList()
         val path = when (type) { "movie" -> "movie"; "series" -> "tv"; else -> "multi" }
-        val lang = if (ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
-                .getString("flutter.language", "en") == "pt") "pt-BR" else "en-US"
+        val lang = when (ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
+                .getString("flutter.language", "en")) {
+            "pt" -> "pt-BR"
+            "tr" -> "tr-TR"
+            else -> "en-US"
+        }
         val url = "https://api.themoviedb.org/3/search/$path?query=${enc(query)}&include_adult=false" +
             "&language=$lang&api_key=$key"
         return runCatching {

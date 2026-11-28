@@ -188,7 +188,7 @@ InputDecoration _rowField(String hint) => fieldDecoration(hint).copyWith(
 );
 
 // In their own language, so anyone can find theirs.
-const kLanguageNames = {'en': 'English', 'pt': 'Português'};
+const kLanguageNames = {'en': 'English', 'pt': 'Português', 'tr': 'Türkçe'};
 
 /// The languages, the current one ticked; OK switches to one.
 class LanguagePane extends StatelessWidget {

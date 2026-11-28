@@ -262,7 +262,7 @@ String gameStatus(Game g, DateTime now, {Duration? utcOffset}) {
     0 => '${t('today')} $time',
     1 => '${t('tomorrow')} $time',
     _ =>
-      '${I18n.language == 'pt' ? '${w.day}/${w.month}' : '${w.month}/${w.day}'}'
+      '${switch (I18n.language) { 'en' => '${w.month}/${w.day}', 'tr' => '${w.day}.${w.month}', _ => '${w.day}/${w.month}' }}'
           ' $time',
   };
 }

@@ -203,7 +203,11 @@ class WeatherSource extends ChangeNotifier {
   /// network fails.
   Future<List<Place>> search(String query) async {
     try {
-      final language = settings.language == 'pt' ? 'pt' : 'en';
+      final language = switch (settings.language) {
+        'pt' => 'pt',
+        'tr' => 'tr',
+        _ => 'en',
+      };
       return parseGeocoding(await _fetch(geocodingUri(query, language)));
     } catch (_) {
       // ponytail: a failed search reads as no results; throw instead if the

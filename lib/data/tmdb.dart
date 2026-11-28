@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../net.dart';
 import '../settings.dart';
 import '../store.dart';
+import 'content_filter.dart';
 import 'justwatch.dart';
 import 'media.dart';
 
@@ -59,6 +60,14 @@ String _kind(MediaType type) => type == MediaType.series ? 'tv' : 'movie';
 MediaItem? _item(Map json, MediaType type, Map<int, String> genres) {
   final id = json['id'];
   if (id == null) return null;
+  if (isBlockedTitle([
+    json['title'] as String?,
+    json['name'] as String?,
+    json['original_title'] as String?,
+    json['original_name'] as String?,
+  ], adult: json['adult'] == true)) {
+    return null;
+  }
   final date =
       (json['release_date'] ?? json['first_air_date']) as String? ?? '';
   final rating = ((json['vote_average'] as num? ?? 0) * 10).round() / 10;

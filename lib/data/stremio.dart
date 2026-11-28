@@ -295,9 +295,10 @@ LibraryItem? _readable(Object? entry) {
   }
 }
 
-/// "S2 · E5", or "T2 · E5" in Portuguese.
+/// "S2 · E5", "T2 · E5" in Portuguese, or "S2 · B5" in Turkish.
 String seasonEpisode(int season, int episode) =>
-    '${I18n.language == 'pt' ? 'T' : 'S'}$season · E$episode';
+    '${I18n.language == 'pt' ? 'T' : 'S'}$season · '
+    '${I18n.language == 'tr' ? 'B' : 'E'}$episode';
 
 /// "S2 · E5" for a series stopped at the video `<id>:<season>:<episode>`;
 /// null for anything else. The id is cut off, not split on the colons: an

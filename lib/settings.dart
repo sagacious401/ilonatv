@@ -275,7 +275,11 @@ class Settings extends ChangeNotifier {
   Settings._(this.tiles, this.fireTvMode, this.language);
 
   /// The language TMDB is asked for.
-  String get tmdbLanguage => language == 'pt' ? 'pt-BR' : 'en-US';
+  String get tmdbLanguage => switch (language) {
+    'pt' => 'pt-BR',
+    'tr' => 'tr-TR',
+    _ => 'en-US',
+  };
 
   static Future<Settings> load() async {
     final prefs = await SharedPreferences.getInstance();

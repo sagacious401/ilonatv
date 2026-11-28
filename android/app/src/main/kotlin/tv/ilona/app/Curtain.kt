@@ -94,7 +94,7 @@ object Curtain {
         )
         addView(
             TextView(ctx).apply {
-                text = if (ctx.language() == "pt") "Carregando…" else "Loading…"
+                text = when (ctx.language()) { "pt" -> "Carregando…"; "tr" -> "Yükleniyor…"; else -> "Loading…" }
                 setTextColor(Color.WHITE)
                 textSize = 15f
                 setPadding(dp(ctx, 12), 0, 0, 0)

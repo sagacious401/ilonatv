@@ -14,6 +14,11 @@ String deviceCountry() =>
         ?.toUpperCase() ??
     'US';
 
-/// The app language for [deviceLocale]: `pt` for any Portuguese, else `en`.
-String deviceLanguage() =>
-    deviceLocale().toLowerCase().startsWith('pt') ? 'pt' : 'en';
+/// The app language for [deviceLocale]: `pt` for any Portuguese, `tr` for
+/// Turkish, else `en`.
+String deviceLanguage() {
+  final l = deviceLocale().toLowerCase();
+  if (l.startsWith('pt')) return 'pt';
+  if (l.startsWith('tr')) return 'tr';
+  return 'en';
+}

@@ -1,4 +1,5 @@
 import '../net.dart';
+import 'content_filter.dart';
 import 'media.dart';
 
 const _api = 'https://apis.justwatch.com/graphql';
@@ -211,6 +212,12 @@ MediaItem? _item(Map node, Map<int, String> Function(MediaType) genres) {
   final c = node['content'] as Map? ?? const {};
   final id = (c['externalIds'] as Map?)?['tmdbId'] as String?;
   if (id == null) return null; // everything after the row lives on TMDB ids
+  if (isBlockedTitle([
+    c['title'] as String?,
+    c['originalTitle'] as String?,
+  ])) {
+    return null;
+  }
   final names = genres(type);
   final codes = [
     for (final g in c['genres'] as List? ?? const [])
